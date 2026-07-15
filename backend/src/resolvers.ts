@@ -6,7 +6,8 @@ export const resolvers = {
     // Instructions: Return the full list of food items from the 'mockFoods' array.
     foods: (): Food[] => {
       /* Student Code Here */
-      throw new Error("Resolver 'foods' is not implemented.");
+      const foods = mockFoods;
+      return foods;
     },
 
     // TODO: Implement the 'food' query resolver
@@ -15,18 +16,32 @@ export const resolvers = {
     // Return undefined if no matching food item exists.
     food: (_: any, { id }: { id: string }): Food | undefined => {
       /* Student Code Here */
-      throw new Error("Resolver 'food' is not implemented.");
+      const food = mockFoods.find((food) => food.id === id);
+      return food;
+      return mockFoods.find((food) => food.id === id);
+    },
+
+    // TODO: Implement the 'orders' query resolver
+    // Instructions: Return all current order items stored in the 'mockOrders' array.
+    orders: (): Order[] => {
+      const orders = mockOrders;
+      return orders;
     },
 
     // TODO: Implement the 'orders' query resolver
     // Instructions: Return all current order items stored in the 'mockOrders' array.
     orders: (): Order[] => {
       /* Student Code Here */
+      const orders = mockOrders;
+      return orders;
       throw new Error("Resolver 'orders' is not implemented.");
-    }
+    },
   },
   Mutation: {
-    placeOrder: (_: any, { customerName, foodIds }: { customerName: string; foodIds: string[] }): Order => {
+    placeOrder: (
+      _: any,
+      { customerName, foodIds }: { customerName: string; foodIds: string[] },
+    ): Order => {
       if (!customerName || customerName.trim() === "") {
         throw new Error("Customer name is required.");
       }
@@ -50,6 +65,7 @@ export const resolvers = {
       }
 
       // Generate a unique order ID
+
       const newId = (mockOrders.length + 101).toString();
 
       const newOrder: Order = {
@@ -61,6 +77,6 @@ export const resolvers = {
 
       mockOrders.push(newOrder);
       return newOrder;
-    }
-  }
+    },
+  },
 };
