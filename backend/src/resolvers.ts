@@ -5,8 +5,10 @@ export const resolvers = {
     // TODO: Implement the 'foods' query resolver
     // Instructions: Return the full list of food items from the 'mockFoods' array.
     foods: (): Food[] => {
-      /* Student Code Here */
-      throw new Error("Resolver 'foods' is not implemented.");
+      return mockFoods;
+      if(!mockFoods){
+        throw new Error("Resolver 'foods' is not implemented.");
+      }
     },
 
     // TODO: Implement the 'food' query resolver
@@ -14,14 +16,16 @@ export const resolvers = {
     // Instructions: Find and return the food item from 'mockFoods' matching the given id.
     // Return undefined if no matching food item exists.
     food: (_: any, { id }: { id: string }): Food | undefined => {
-      /* Student Code Here */
+      return mockFoods.find(food=>food.id === id);
+      if(!mockFoods){
       throw new Error("Resolver 'food' is not implemented.");
+      }
     },
 
     // TODO: Implement the 'orders' query resolver
     // Instructions: Return all current order items stored in the 'mockOrders' array.
     orders: (): Order[] => {
-      /* Student Code Here */
+      return mockOrders;
       throw new Error("Resolver 'orders' is not implemented.");
     }
   },
