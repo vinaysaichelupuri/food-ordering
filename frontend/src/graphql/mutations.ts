@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql } from '@apollo/client';
 
 // TODO: Write the PLACE_ORDER mutation
 // Arguments: $customerName (String!) and $foodIds ([ID!]!)

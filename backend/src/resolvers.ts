@@ -27,15 +27,6 @@ export const resolvers = {
       const orders = mockOrders;
       return orders;
     },
-
-    // TODO: Implement the 'orders' query resolver
-    // Instructions: Return all current order items stored in the 'mockOrders' array.
-    orders: (): Order[] => {
-      /* Student Code Here */
-      const orders = mockOrders;
-      return orders;
-      throw new Error("Resolver 'orders' is not implemented.");
-    },
   },
   Mutation: {
     placeOrder: (

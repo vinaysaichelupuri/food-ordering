@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql } from '@apollo/client';
 
 // TODO: Write the GET_FOODS query
 // Instructions: Construct a GraphQL query named 'GetFoods' that fetches the food menu.
