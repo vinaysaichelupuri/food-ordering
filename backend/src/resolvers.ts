@@ -4,29 +4,28 @@ export const resolvers = {
   Query: {
     // TODO: Implement the 'foods' query resolver
     // Instructions: Return the full list of food items from the 'mockFoods' array.
-    foods: (): Food[] => {
-      /* Student Code Here */
-      throw new Error("Resolver 'foods' is not implemented.");
-    },
+    foods: (): Food[] => mockFoods,
+    /* Student Code Here */
 
     // TODO: Implement the 'food' query resolver
     // Arguments: { id: string }
     // Instructions: Find and return the food item from 'mockFoods' matching the given id.
     // Return undefined if no matching food item exists.
-    food: (_: any, { id }: { id: string }): Food | undefined => {
+    food: (_: any, { id }: { id: string }): Food | undefined =>
       /* Student Code Here */
-      throw new Error("Resolver 'food' is not implemented.");
-    },
+      mockFoods.find((foodItem) => foodItem.id === id),
 
     // TODO: Implement the 'orders' query resolver
     // Instructions: Return all current order items stored in the 'mockOrders' array.
-    orders: (): Order[] => {
+    orders: (): Order[] =>
       /* Student Code Here */
-      throw new Error("Resolver 'orders' is not implemented.");
-    }
+      mockOrders,
   },
   Mutation: {
-    placeOrder: (_: any, { customerName, foodIds }: { customerName: string; foodIds: string[] }): Order => {
+    placeOrder: (
+      _: any,
+      { customerName, foodIds }: { customerName: string; foodIds: string[] },
+    ): Order => {
       if (!customerName || customerName.trim() === "") {
         throw new Error("Customer name is required.");
       }
@@ -61,6 +60,6 @@ export const resolvers = {
 
       mockOrders.push(newOrder);
       return newOrder;
-    }
-  }
+    },
+  },
 };
