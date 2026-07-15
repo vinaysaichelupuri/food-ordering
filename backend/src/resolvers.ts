@@ -2,28 +2,12 @@ import { mockFoods, mockOrders, Food, Order } from "./mockData";
 
 export const resolvers = {
   Query: {
-    // TODO: Implement the 'foods' query resolver
-    // Instructions: Return the full list of food items from the 'mockFoods' array.
-    foods: (): Food[] => {
-      /* Student Code Here */
-      throw new Error("Resolver 'foods' is not implemented.");
-    },
-
-    // TODO: Implement the 'food' query resolver
-    // Arguments: { id: string }
-    // Instructions: Find and return the food item from 'mockFoods' matching the given id.
-    // Return undefined if no matching food item exists.
+    foods: () => mockFoods,
     food: (_: any, { id }: { id: string }): Food | undefined => {
-      /* Student Code Here */
-      throw new Error("Resolver 'food' is not implemented.");
+      const food= mockFoods.find(f=>f.id===id);
+      return food;
     },
-
-    // TODO: Implement the 'orders' query resolver
-    // Instructions: Return all current order items stored in the 'mockOrders' array.
-    orders: (): Order[] => {
-      /* Student Code Here */
-      throw new Error("Resolver 'orders' is not implemented.");
-    }
+    orders: ()=> mockOrders
   },
   Mutation: {
     placeOrder: (_: any, { customerName, foodIds }: { customerName: string; foodIds: string[] }): Order => {
@@ -49,7 +33,6 @@ export const resolvers = {
         totalAmount += food.price;
       }
 
-      // Generate a unique order ID
       const newId = (mockOrders.length + 101).toString();
 
       const newOrder: Order = {
