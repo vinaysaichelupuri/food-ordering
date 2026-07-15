@@ -7,4 +7,16 @@ import { gql } from '@apollo/client';
 // id, customerName, totalAmount, and nested items (id, name, price).
 export const PLACE_ORDER = gql`
   # Student Code Here
+  mutation placeOrder($customerName: String!, $foodIds: [ID!]!) {
+    placeOrder(customerName: $customerName, foodIds: $foodIds) {
+      id
+      customerName
+      totalAmount
+      items {
+        id
+        name
+        price
+      }
+    }
+  }
 `;

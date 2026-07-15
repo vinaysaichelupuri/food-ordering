@@ -5,6 +5,13 @@ import { gql } from '@apollo/client';
 // Expected fields for each food item: id, name, description, price, category, isAvailable.
 export const GET_FOODS = gql`
   # Student Code Here
+  getFoods {
+    id
+    name
+    description
+    price
+    category
+    isAvailable}
 `;
 
 // TODO: Write the GET_ORDERS query
@@ -12,4 +19,14 @@ export const GET_FOODS = gql`
 // Expected fields for each order: id, customerName, totalAmount, and nested items (id, name, price).
 export const GET_ORDERS = gql`
   # Student Code Here
+  getOrders {
+    id
+    customerName
+    totalAmount
+    items {
+      id
+      name
+      price
+    }
+  }
 `;
