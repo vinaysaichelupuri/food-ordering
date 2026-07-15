@@ -4,14 +4,25 @@ exports.resolvers = void 0;
 const mockData_1 = require("./mockData");
 exports.resolvers = {
     Query: {
+        // TODO: Implement the 'foods' query resolver
+        // Instructions: Return the full list of food items from the 'mockFoods' array.
         foods: () => {
-            return mockData_1.mockFoods;
+            /* Student Code Here */
+            throw new Error("Resolver 'foods' is not implemented.");
         },
+        // TODO: Implement the 'food' query resolver
+        // Arguments: { id: string }
+        // Instructions: Find and return the food item from 'mockFoods' matching the given id.
+        // Return undefined if no matching food item exists.
         food: (_, { id }) => {
-            return mockData_1.mockFoods.find(f => f.id === id);
+            /* Student Code Here */
+            throw new Error("Resolver 'food' is not implemented.");
         },
+        // TODO: Implement the 'orders' query resolver
+        // Instructions: Return all current order items stored in the 'mockOrders' array.
         orders: () => {
-            return mockData_1.mockOrders;
+            /* Student Code Here */
+            throw new Error("Resolver 'orders' is not implemented.");
         }
     },
     Mutation: {
@@ -25,7 +36,7 @@ exports.resolvers = {
             const orderedItems = [];
             let totalAmount = 0;
             for (const id of foodIds) {
-                const food = mockData_1.mockFoods.find(f => f.id === id);
+                const food = mockData_1.mockFoods.find((f) => f.id === id);
                 if (!food) {
                     throw new Error(`Food item with ID ${id} not found.`);
                 }
@@ -41,7 +52,7 @@ exports.resolvers = {
                 id: newId,
                 customerName: customerName.trim(),
                 items: orderedItems,
-                totalAmount: Number(totalAmount.toFixed(2))
+                totalAmount: Number(totalAmount.toFixed(2)),
             };
             mockData_1.mockOrders.push(newOrder);
             return newOrder;

@@ -6,7 +6,8 @@ export const resolvers = {
     // Instructions: Return the full list of food items from the 'mockFoods' array.
     foods: (): Food[] => {
       /* Student Code Here */
-      throw new Error("Resolver 'foods' is not implemented.");
+      return mockFoods
+      // throw new Error("Resolver 'foods' is not implemented.");
     },
 
     // TODO: Implement the 'food' query resolver
@@ -14,8 +15,9 @@ export const resolvers = {
     // Instructions: Find and return the food item from 'mockFoods' matching the given id.
     // Return undefined if no matching food item exists.
     food: (_: any, { id }: { id: string }): Food | undefined => {
+       return mockFoods.filter(fd = fd.id === id)
       /* Student Code Here */
-      throw new Error("Resolver 'food' is not implemented.");
+      // throw new Error("Resolver 'food' is not implemented.");
     },
 
     // TODO: Implement the 'orders' query resolver
